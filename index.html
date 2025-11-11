@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LaunchFast – Skyrocket Your Sales in 24h</title>
+  <meta name="description" content="Get 3x more conversions with our done-for-you ad-to-sale funnel. Limited spots."/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6366f1;
+      --dark: #1e293b;
+      <meta name="robots" content="noindex">
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Inter',sans-serif; background:#fff; color:#334155; line-height:1.6; }
+    .container { max-width:520px; margin:auto; padding:2rem 1rem; }
+    header { text-align:center; padding:3rem 0 1.5rem; }
+    h1 { font-size:2.5rem; font-weight:700; color:var(--dark); margin-bottom:.5rem; }
+    .subtitle { font-size:1.125rem; color:#64748b; margin-bottom:2rem; }
+    .benefits { display:grid; gap:1rem; margin:2.5rem 0; }
+    .benefit { display:flex; gap:.75rem; }
+    .benefit svg { width:24px; height:24px; flex-shrink:0; color:var(--primary); }
+    .cta { text-align:center; margin:3rem 0; }
+    .btn {
+      display:inline-block; background:var(--primary); color:#fff; padding:.9rem 2rem;
+      border-radius:.5rem; font-weight:600; text-decoration:none; font-size:1.1rem;
+      transition:transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform:translateY(-2px); box-shadow:0 10px 20px rgba(99,102,241,.3); }
+    .trust { text-align:center; color:#64748b; font-size:.875rem; margin-top:2rem; }
+    .trust svg { width:20px; height:20px; vertical-align:middle; margin-right:.3rem; }
+    footer { text-align:center; padding:2rem 0; color:#94a3b8; font-size:.8rem; }
+    @media (max-width:480px) { h1 { font-size:2rem; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO -->
+    <header>
+      <h1>Turn Clicks into Customers in 24 Hours</h1>
+      <p class="subtitle">We build, launch & optimise your ad-to-sale funnel so you don’t have to.</p>
+    </header>
+
+    <!-- BENEFITS -->
+    <section class="benefits">
+      <div class="benefit">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        <p><strong>3x higher conversion</strong> with battle-tested copy & design</p>
+      </div>
+      <div class="benefit">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <p><strong>Live in under 24h</strong> – no tech skills needed</p>
+      </div>
+      <div class="benefit">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        <p><strong>Risk-free:</strong> Pay only after you see sales</p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta">
+      <a href="#book" class="btn" id="cta-btn">Book Your Spot – Only 5 Left This Week</a>
+    </div>
+
+    <!-- TRUST -->
+    <div class="trust">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      <span>Secured by Stripe • Loved by 127+ founders</span>
+    </div>
+  </div>
+
+  <!-- FORM (hidden, opens in Calendly embed or Google Form) -->
+  <div id="book" style="position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:999;" onclick="this.style.display='none'">
+    <div style="background:#fff;padding:2rem;border-radius:1rem;max-width:90%;position:relative;" onclick="event.stopPropagation()">
+      <span style="position:absolute;top:1rem;right:1rem;cursor:pointer;font-size:1.5rem;" onclick="document.getElementById('book').style.display='none'">×</span>
+      <iframe src="https://calendly.com/your-calendly-link/30min" width="100%" height="600" frameborder="0"></iframe>
+    </div>
+  </div>
+
+  <footer>© 2025 LaunchFast. All rights reserved.</footer>
+
+  <script>
+    // Simple scroll-to-form + UTM capture
+    document.getElementById('cta-btn').addEventListener('click', e => {
+      e.preventDefault();
+      const params = new URLSearchParams(location.search);
+      const utm = params.get('utm_source') || 'direct';
+      document.getElementById('book').style.display = 'flex';
+      // Optional: append UTM to Calendly link
+      const iframe = document.querySelector('#book iframe');
+      iframe.src = iframe.src.split('?')[0] + '?utm_source=' + utm;
+    });
+  </script>
+</body>
+</html>
